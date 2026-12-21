@@ -2,7 +2,7 @@
 const express=require('express');
 const router=express.Router();
 const PUBLISHED='2026-10-08';
-const GUIDES=Object.freeze([
+const STARTER_GUIDES=Object.freeze([
   {
     slug:'como-empezar',
     title:'Cómo empezar en RedLibertad: crea tu perfil y encuentra tu espacio',
@@ -76,6 +76,8 @@ const GUIDES=Object.freeze([
     ]
   }
 ]);
+const literaryGuides=require('./literary-guides');
+const GUIDES=Object.freeze([...STARTER_GUIDES,...literaryGuides]);
 const bySlug=new Map(GUIDES.map(g=>[g.slug,g]));
 const esc=(s='')=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const origin=req=>String(process.env.APP_ORIGIN||(req.protocol+'://'+req.get('host'))).replace(/\/$/,'');
@@ -124,7 +126,9 @@ router.get('/guias',(req,res)=>{
     '<p>Aprende a crear tu perfil, compartir con respeto y descubrir personas y comunidades. Guías gratuitas, accesibles sin registrarte y diseñadas para móvil.</p>'+
     '<a class="guide-button" href="/#registro">Crear mi cuenta</a></section>'+
     '<section aria-labelledby="guide-list-title"><h2 id="guide-list-title">Elige por dónde empezar</h2>'+
-    '<div class="guide-grid">'+GUIDES.map(guideCard).join('')+'</div></section>'+
+    '<div class="guide-grid">'+STARTER_GUIDES.map(guideCard).join('')+'</div></section>'+
+    '<section aria-labelledby="literature-title"><h2 id="literature-title">Literatura y escritura</h2>'+
+    '<div class="guide-grid">'+literaryGuides.map(guideCard).join('')+'</div></section>'+
     '<section class="guide-next"><h2>¿Quieres explorar primero?</h2><p>Puedes navegar por perfiles y publicaciones públicas antes de registrarte.</p>'+
     '<a class="guide-inline-link" href="/descubrir">Ir a Descubrir →</a></section>';
   const doc={
@@ -152,7 +156,7 @@ router.get('/guias/:slug',(req,res)=>{
   const article={
     '@context':'https://schema.org','@type':'Article',
     headline:guide.title,description:guide.short,
-    datePublished:PUBLISHED,dateModified:PUBLISHED,
+    datePublished:guide.published||PUBLISHED,dateModified:guide.published||PUBLISHED,
     inLanguage:'es',author:{'@type':'Organization',name:'RedLibertad'},
     publisher:{'@type':'Organization',name:'RedLibertad'},
     mainEntityOfPage:o+pathname
@@ -161,11 +165,11 @@ router.get('/guias/:slug',(req,res)=>{
     '<h2>'+esc((i+1)+'. '+section.heading)+'</h2>'+
     section.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+
     '<a class="guide-inline-link" href="'+esc(section.link[0])+'">'+esc(section.link[1])+' →</a></section>').join('');
-  const other=GUIDES.filter(x=>x.slug!==guide.slug);
+  const other=GUIDES.filter(x=>x.slug!==guide.slug && x.published===guide.published).slice(0,3);
   const body='<nav aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/guias">Guías</a> / '+esc(guide.title)+'</nav>'+
     '<article class="guide-article"><header class="guide-hero"><span class="guide-eyebrow">GUÍA REDLIBERTAD · +18</span>'+
     '<h1>'+esc(guide.title)+'</h1><p>'+esc(guide.intro)+'</p></header>'+
-    paragraphs+'<section class="guide-next"><h2>¿Quieres formar parte de RedLibertad?</h2>'+
+    paragraphs+(guide.resource?'<p><a class="guide-inline-link" rel="noopener" href="'+esc(guide.resource[0])+'">'+esc(guide.resource[1])+' →</a></p>':'')+'<section class="guide-next"><h2>¿Quieres formar parte de RedLibertad?</h2>'+
     '<p>Puedes registrarte gratuitamente o acceder a tu cuenta. Tus decisiones de privacidad siguen estando en tus manos.</p>'+
     '<div class="guide-actions"><a class="guide-button" href="'+esc(signupHref(guide.slug))+'">Crear cuenta</a>'+
     '<a class="guide-button guide-button-ghost" href="'+esc(signupHref(guide.slug,'acceso'))+'">Ya tengo cuenta</a></div></section></article>'+
@@ -181,7 +185,7 @@ router.get('/sitemap-guias.xml',(req,res)=>{
   const paths=['/guias',...GUIDES.map(g=>guidePath(g.slug))];
   const xml='<?xml version="1.0" encoding="UTF-8"?>'+
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+
-    paths.map(path=>'<url><loc>'+esc(o+path)+'</loc><lastmod>'+PUBLISHED+'</lastmod></url>').join('')+
+    paths.map(path=>'<url><loc>'+esc(o+path)+'</loc><lastmod>'+(path==='/guias'?literaryGuides[0].published:bySlug.get(path.split('/').pop()).published||PUBLISHED)+'</lastmod></url>').join('')+
     '</urlset>';
   res.setHeader('Cache-Control','public, max-age=3600, must-revalidate');
   res.type('application/xml').send(xml);

@@ -27,7 +27,7 @@ test('empty cohorts have no fabricated percentage or personal information',()=>{
   assert.equal(d.totals.firstWeekRatePct,null);
   assert.equal(d.totals.d1RatePct,null);
   assert.equal(d.totals.d7RatePct,null);
-  assert.equal(d.guides.length,3);
+  assert.deepEqual(d.guides.map(g=>g.slug).sort(),require('../src/public-guides-v218').GUIDES.map(g=>g.slug).sort());
   assert.equal(d.privacy.individualUserData,false);
   assert.equal(d.privacy.externalTracking,false);
 });
