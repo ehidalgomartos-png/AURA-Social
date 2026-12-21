@@ -37,7 +37,7 @@ function browserValidate(){
 }
 
 test('guide catalog is finite, unique, editorial and static',()=>{
-  assert.equal(GUIDES.length,3);
+  assert.equal(GUIDES.length,8);
   assert.equal(new Set(GUIDES.map(g=>g.slug)).size,GUIDES.length);
   for(const g of GUIDES){
     assert.match(g.slug,/^[a-z0-9-]{1,80}$/);

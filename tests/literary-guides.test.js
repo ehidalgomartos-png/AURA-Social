@@ -24,6 +24,10 @@ test('Public reading guides, links and sitemap',async t=>{
     assert.ok(html.includes(path+'"') && html.includes('rel="canonical"'));
     assert.ok(html.includes('<h1>'+g.title+'</h1>'));
     assert.doesNotMatch(html,/http-equiv="refresh"/i);
+    if(g.resource){
+      assert.ok(['https://relatospicantes.com/confesiones','https://relatospicantes.com/publicar-relatos-gratis','https://relatospicantes.com/relatos-cortos'].includes(g.resource[0]));
+      assert.ok(html.includes('href="'+g.resource[0]+'"'));
+    }
     for(const {link:[url]} of g.sections){
       if(url.startsWith('/guias/')) assert.ok(paths.includes(url));
       if(url.startsWith('https:')) assert.equal(new URL(url).origin,'https://relatospicantes.com');

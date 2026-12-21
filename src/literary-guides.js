@@ -28,15 +28,29 @@ module.exports = [
         ]
       },
       {
+        "heading": "Decide qué respuestas quieres recibir",
+        "paragraphs": [
+          "Puedes cerrar con «Me gustaría saber cómo afrontasteis una despedida parecida». Si prefieres que nadie te aconseje, dilo también. Cuando la plataforma no permita limitar las respuestas y te preocupe recibirlas, guarda el texto antes de decidir."
+        ],
+        "link": [
+          "/guias/comunidades-literarias",
+          "Comparar espacios de lectura"
+        ]
+      },
+      {
         "heading": "Comprueba qué ocurre después del envío",
         "paragraphs": [
           "Busca las normas de moderación y cómo pedir una retirada. Una publicación puede circular en capturas. Publicar sin cuenta tampoco garantiza anonimato absoluto. En nuestro otro proyecto, RelatosPicantes, las personas adultas pueden enviar confesiones sin registro para revisión previa."
         ],
         "link": [
-          "https://relatospicantes.com/confesiones",
-          "Consultar Confesiones en RelatosPicantes (+18)"
+          "/guias",
+          "Volver a todas las guías"
         ]
       }
+    ],
+    "resource": [
+      "https://relatospicantes.com/confesiones",
+      "Consultar Confesiones en RelatosPicantes (+18)"
     ]
   },
   {
@@ -75,6 +89,16 @@ module.exports = [
           "/guias/compartir-confesiones",
           "Elegir con quién compartirlo"
         ]
+      },
+      {
+        "heading": "Haz una segunda lectura al día siguiente",
+        "paragraphs": [
+          "Escribe en una línea qué quieres que recuerde quien te lea. Luego quita dos referencias concretas y comprueba si esa idea permanece. Si pierde fuerza, recupera una sensación, como el ruido de la puerta, en lugar de una dirección o una fecha."
+        ],
+        "link": [
+          "/guias/publicar-relatos",
+          "Preparar la publicación"
+        ]
       }
     ]
   },
@@ -106,15 +130,29 @@ module.exports = [
         ]
       },
       {
+        "heading": "Escribe una nota para tu primer lector",
+        "paragraphs": [
+          "Anota en qué punto tienes dudas y pide una respuesta concreta. «¿Se entiende por qué guarda la carta?» suele dar más pistas para revisar que un simple «¿Te gusta?». Haz una última lectura en el móvil para comprobar los saltos de párrafo."
+        ],
+        "link": [
+          "/guias/escribir-relatos-cortos",
+          "Revisar el desenlace"
+        ]
+      },
+      {
         "heading": "Prepara el envío",
         "paragraphs": [
           "Reúne título, seudónimo, texto y una frase sobre el conflicto. Por ejemplo, «Una cartera debe entregar una carta que ella misma escribió hace veinte años». En nuestro proyecto RelatosPicantes puedes consultar el proceso de publicación de ficción para adultos y su revisión editorial."
         ],
         "link": [
-          "https://relatospicantes.com/publicar-relatos-gratis",
-          "Consultar cómo publicar en RelatosPicantes (+18)"
+          "/guias",
+          "Volver a todas las guías"
         ]
       }
+    ],
+    "resource": [
+      "https://relatospicantes.com/publicar-relatos-gratis",
+      "Consultar cómo publicar en RelatosPicantes (+18)"
     ]
   },
   {
@@ -145,15 +183,29 @@ module.exports = [
         ]
       },
       {
+        "heading": "Recorta sin perder la escena",
+        "paragraphs": [
+          "Lee el borrador sin su primera frase. Si todavía entiendes dónde estás y qué se juega el personaje, quizá puedas prescindir de ella. Vuelve a contar las palabras y usa las que sobren para precisar la decisión final."
+        ],
+        "link": [
+          "/guias/publicar-relatos",
+          "Elegir dónde publicar"
+        ]
+      },
+      {
         "heading": "Cierra con una acción",
         "paragraphs": [
           "Reserva veinte palabras para el final. «Le devolví la llave y me llevé la caja vacía» deja una pregunta. Escribe otro cierre que la resuelva y pide a un lector que compare ambos. Para seguir practicando, en RelatosPicantes reunimos lecturas breves para adultos."
         ],
         "link": [
-          "https://relatospicantes.com/relatos-cortos",
-          "Explorar relatos cortos en RelatosPicantes (+18)"
+          "/guias",
+          "Volver a todas las guías"
         ]
       }
+    ],
+    "resource": [
+      "https://relatospicantes.com/relatos-cortos",
+      "Explorar relatos cortos en RelatosPicantes (+18)"
     ]
   },
   {
@@ -191,6 +243,16 @@ module.exports = [
         "link": [
           "/guias/encontrar-personas-y-comunidades",
           "Encontrar más grupos y personas"
+        ]
+      },
+      {
+        "heading": "Organiza una sesión corta",
+        "paragraphs": [
+          "Reserva diez minutos para leer, cinco para escuchar y otros cinco para decidir un cambio. En la siguiente sesión, lleva las dos versiones. Pregunta qué ha ganado el texto y qué detalle echan de menos quienes leyeron la primera."
+        ],
+        "link": [
+          "/guias/publicar-relatos",
+          "Comparar opciones de publicación"
         ]
       }
     ]

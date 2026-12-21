@@ -169,7 +169,7 @@ router.get('/guias/:slug',(req,res)=>{
   const body='<nav aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/guias">Guías</a> / '+esc(guide.title)+'</nav>'+
     '<article class="guide-article"><header class="guide-hero"><span class="guide-eyebrow">GUÍA REDLIBERTAD · +18</span>'+
     '<h1>'+esc(guide.title)+'</h1><p>'+esc(guide.intro)+'</p></header>'+
-    paragraphs+'<section class="guide-next"><h2>¿Quieres formar parte de RedLibertad?</h2>'+
+    paragraphs+(guide.resource?'<p><a class="guide-inline-link" rel="noopener" href="'+esc(guide.resource[0])+'">'+esc(guide.resource[1])+' →</a></p>':'')+'<section class="guide-next"><h2>¿Quieres formar parte de RedLibertad?</h2>'+
     '<p>Puedes registrarte gratuitamente o acceder a tu cuenta. Tus decisiones de privacidad siguen estando en tus manos.</p>'+
     '<div class="guide-actions"><a class="guide-button" href="'+esc(signupHref(guide.slug))+'">Crear cuenta</a>'+
     '<a class="guide-button guide-button-ghost" href="'+esc(signupHref(guide.slug,'acceso'))+'">Ya tengo cuenta</a></div></section></article>'+
